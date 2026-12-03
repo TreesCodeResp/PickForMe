@@ -41,7 +41,7 @@ export default function DataPanel({
         <p className="eyebrow">STEP 01 / INPUT</p>
         <h2>导入打分数据</h2>
         <p className="panel-desc">
-          把问卷导出的表格内容复制到下方输入框即可，自动识别打分列、只算今天的答卷。
+          上传问卷导出的 CSV 文件即可，自动识别打分列、只算今天的答卷。
         </p>
       </div>
 
@@ -62,9 +62,6 @@ export default function DataPanel({
           }}
         />
       </div>
-      <p className="mobile-hint">
-        手机上若选不到 .csv：直接在问卷结果页长按表格 → 全选复制 → 粘贴到下方输入框，效果一样。
-      </p>
 
       <textarea
         className="csv-input"
