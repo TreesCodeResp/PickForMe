@@ -261,6 +261,38 @@ body {
   border-color: var(--gold);
 }
 
+.date-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: rgba(217, 180, 91, 0.05);
+}
+
+.date-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.date-toggle input {
+  accent-color: var(--gold);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.date-stat {
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+  color: rgba(243, 233, 210, 0.55);
+  padding-left: 23px;
+}
+
 .error-note {
   margin: 8px 0 0;
   color: var(--red);

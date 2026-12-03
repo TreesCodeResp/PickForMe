@@ -5,11 +5,19 @@ interface DataPanelProps {
   csvText: string;
   onCsvChange: (value: string) => void;
   parsed: ParsedData;
+  todayOnly: boolean;
+  onTodayOnlyChange: (value: boolean) => void;
 }
 
 const BAR_COLORS = ["#D9B45B", "#C64B3C", "#7A9E8E", "#E0C9A0", "#5C7A72", "#A63F34", "#B89355", "#466661"];
 
-export default function DataPanel({ csvText, onCsvChange, parsed }: DataPanelProps) {
+export default function DataPanel({
+  csvText,
+  onCsvChange,
+  parsed,
+  todayOnly,
+  onTodayOnlyChange,
+}: DataPanelProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = (file: File | undefined) => {
@@ -52,6 +60,24 @@ export default function DataPanel({ csvText, onCsvChange, parsed }: DataPanelPro
         placeholder="火锅,烤肉,日料&#10;90,70,60&#10;80,85,50"
         spellCheck={false}
       />
+
+      {parsed.hasDateColumn && (
+        <div className="date-filter">
+          <label className="date-toggle">
+            <input
+              type="checkbox"
+              checked={todayOnly}
+              onChange={(event) => onTodayOnlyChange(event.target.checked)}
+            />
+            <span>只统计今天的答卷</span>
+          </label>
+          <span className="date-stat">
+            {todayOnly
+              ? `已纳入 ${parsed.participants.length}/${parsed.totalRows} 份（跳过 ${parsed.skippedByDate} 份旧答卷）`
+              : `全部 ${parsed.totalRows} 份答卷`}
+          </span>
+        </div>
+      )}
 
       {parsed.error && <p className="error-note">{parsed.error}</p>}
 
@@ -99,7 +125,12 @@ export default function DataPanel({ csvText, onCsvChange, parsed }: DataPanelPro
             </div>
           </div>
         ))}
-        {parsed.odds.length === 0 && (
+        {parsed.odds.length === 0 && todayOnly && parsed.skippedByDate > 0 && (
+          <p className="rank-empty">
+            今天还没有答卷（已跳过 {parsed.skippedByDate} 份旧答卷）。关闭「只统计今天的答卷」可查看全部数据。
+          </p>
+        )}
+        {parsed.odds.length === 0 && !(todayOnly && parsed.skippedByDate > 0) && (
           <p className="rank-empty">导入数据后，这里会显示每个选项的抽中概率。</p>
         )}
       </div>

@@ -5,13 +5,14 @@ import { parseScores, pickWinnerIndex, SAMPLE_CSV } from "./utils/csv";
 
 export default function App() {
   const [csvText, setCsvText] = useState(SAMPLE_CSV);
+  const [todayOnly, setTodayOnly] = useState(true);
   const [rotation, setRotation] = useState(0);
   const [spinning, setSpinning] = useState(false);
   const [winnerIndex, setWinnerIndex] = useState<number | null>(null);
   const pendingWinner = useRef<number | null>(null);
   const lockedRotation = useRef(0);
 
-  const parsed = useMemo(() => parseScores(csvText), [csvText]);
+  const parsed = useMemo(() => parseScores(csvText, todayOnly), [csvText, todayOnly]);
 
   const handleSpin = () => {
     if (spinning || parsed.odds.length === 0) return;
@@ -69,7 +70,13 @@ export default function App() {
       </div>
 
       <main className="layout-grid">
-        <DataPanel csvText={csvText} onCsvChange={setCsvText} parsed={parsed} />
+        <DataPanel
+          csvText={csvText}
+          onCsvChange={setCsvText}
+          parsed={parsed}
+          todayOnly={todayOnly}
+          onTodayOnlyChange={setTodayOnly}
+        />
         <Wheel
           odds={parsed.odds}
           rotation={rotation}
