@@ -1,0 +1,49 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# local env
+*.local
+.DS_Store
+
+# IDE / AI editor rule folders from template
+.codebuddy/
+.agent/
+.agents/
+.claude/
+.codex/
+.cursor/
+.windsurf/
+.kiro/
+.lingma/
+.qoder/
+.qwen/
+.roo/
+.trae/
+.vscode/
+.comate/
+.gemini/
+.iflow/
+.iflow-cli/
+.workbuddy/
+.augment-guidelines
+.clinerules
+.mcp.json
+.prettierrc
+.prettierignore
+.rules/
+CODEBUDDY.md
+IFLOW.md
+
+# CloudBase template leftovers
+cloudbaserc.json
+cloudfunctions/
+codebuddy-plugin/
+rules/
+
+# browser test artifacts
+.playwright-cli/
+*.png
+*.yaml
