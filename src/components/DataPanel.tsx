@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { SAMPLE_CSV, type ParsedData } from "../utils/csv";
 
 interface DataPanelProps {
@@ -19,11 +19,19 @@ export default function DataPanel({
   onTodayOnlyChange,
 }: DataPanelProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [fileError, setFileError] = useState("");
 
   const handleFile = (file: File | undefined) => {
     if (!file) return;
+    setFileError("");
+    const name = file.name.toLowerCase();
+    if (!name.endsWith(".csv") && file.type !== "text/csv" && file.type !== "text/plain") {
+      setFileError(`「${file.name}」不是 CSV 文件，请选择 .csv 或直接用粘贴。`);
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => onCsvChange(String(reader.result ?? ""));
+    reader.onerror = () => setFileError("读取文件失败，请改用粘贴方式。");
     reader.readAsText(file, "UTF-8");
   };
 
@@ -33,13 +41,13 @@ export default function DataPanel({
         <p className="eyebrow">STEP 01 / INPUT</p>
         <h2>导入打分数据</h2>
         <p className="panel-desc">
-          腾讯文档或腾讯问卷导出的 CSV 直接粘贴/上传即可，自动识别打分列、忽略姓名与元信息。每列一个选项，分值 0–100。
+          把问卷导出的表格内容复制到下方输入框即可，自动识别打分列、只算今天的答卷。
         </p>
       </div>
 
       <div className="import-actions">
         <button className="outline-button" onClick={() => fileInputRef.current?.click()}>
-          上传 CSV
+          选择文件
         </button>
         <button className="outline-button" onClick={() => onCsvChange(SAMPLE_CSV)}>
           载入示例
@@ -47,11 +55,16 @@ export default function DataPanel({
         <input
           ref={fileInputRef}
           type="file"
-          accept=".csv,text/csv"
           className="hidden-input"
-          onChange={(event) => handleFile(event.target.files?.[0])}
+          onChange={(event) => {
+            handleFile(event.target.files?.[0]);
+            event.target.value = "";
+          }}
         />
       </div>
+      <p className="mobile-hint">
+        手机上若选不到 .csv：直接在问卷结果页长按表格 → 全选复制 → 粘贴到下方输入框，效果一样。
+      </p>
 
       <textarea
         className="csv-input"
@@ -79,6 +92,7 @@ export default function DataPanel({
         </div>
       )}
 
+      {fileError && <p className="error-note">{fileError}</p>}
       {parsed.error && <p className="error-note">{parsed.error}</p>}
 
       {parsed.surveyMode && parsed.cleanedCSV && (
